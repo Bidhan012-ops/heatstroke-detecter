@@ -1,0 +1,73 @@
+{
+  "phase": "phase_06_integrated_pipeline",
+  "checks": {
+    "1_dsp_bandpass_nlms_motion_cancel": {
+      "passed": true,
+      "corr_with_clean_ppg_before_nlms": 0.4558,
+      "corr_with_clean_ppg_after_nlms": 0.9976
+    },
+    "2_imu_3phase_fall_detector": {
+      "passed": true,
+      "final_state": "FALL_CONFIRMED",
+      "tilt_change_deg": 90.0
+    },
+    "3_dual_model_lgbm_vs_edgemlp_agreement": {
+      "passed": true,
+      "locked_hr_baseline_bpm": 62.0,
+      "scenarios": [
+        {
+          "scenario": "Normal",
+          "cloud_lgbm_4class": "Normal",
+          "p_cloud_elevated": 0.0001,
+          "p_edge_mlp_elevated": 0.0,
+          "agree_with_expected": true
+        },
+        {
+          "scenario": "Caution",
+          "cloud_lgbm_4class": "Caution",
+          "p_cloud_elevated": 0.0001,
+          "p_edge_mlp_elevated": 0.002,
+          "agree_with_expected": true
+        },
+        {
+          "scenario": "Heat_Exhaustion",
+          "cloud_lgbm_4class": "Heat_Exhaustion",
+          "p_cloud_elevated": 1.0,
+          "p_edge_mlp_elevated": 0.9994,
+          "agree_with_expected": true
+        },
+        {
+          "scenario": "Heat_Stroke",
+          "cloud_lgbm_4class": "Heat_Stroke",
+          "p_cloud_elevated": 1.0,
+          "p_edge_mlp_elevated": 1.0,
+          "agree_with_expected": true
+        }
+      ]
+    },
+    "4_adaptive_fusion_and_cloud_offline_failover": {
+      "passed": true,
+      "offline_fallback_kept_high_risk": true
+    },
+    "5_stage3_deadman_and_26byte_crc16_sos_packet": {
+      "passed": true,
+      "packet_bytes": 26,
+      "packet_hex": "a5130000001f0d744e3034ab42d80fdca2ff03084e00000022dd",
+      "decoded": {
+        "stage": 3,
+        "core_temp_c": 40.6,
+        "heart_rate_bpm": 162,
+        "latitude": 22.5726,
+        "longitude": 88.3639,
+        "fall_detected": true,
+        "crc_valid": true
+      }
+    },
+    "6_deadman_cancel_aborts_sos": {
+      "passed": true,
+      "deadman_entered": true,
+      "sos_fired_after_cancel": false
+    }
+  },
+  "all_passed": true
+}

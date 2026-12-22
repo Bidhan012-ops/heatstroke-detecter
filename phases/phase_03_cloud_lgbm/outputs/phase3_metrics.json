@@ -1,0 +1,563 @@
+{
+  "phase": "phase_03_cloud_lgbm",
+  "selected_best": "lgbm_full_strong_reg",
+  "selected_best_core": "lgbm_core_strong_reg",
+  "models": {
+    "lgbm_core_reg_shallow": {
+      "accuracy": 0.9844,
+      "macro_f1": 0.9819,
+      "weighted_f1": 0.98441,
+      "log_loss": 0.0476,
+      "brier_score": 0.02503,
+      "macro_pr_auc": 0.99782,
+      "per_class_pr_auc": {
+        "Normal": 0.99956,
+        "Caution": 0.99701,
+        "Heat_Exhaustion": 0.99651,
+        "Heat_Stroke": 0.99818
+      },
+      "heat_stroke_recall": 0.97924,
+      "heat_stroke_precision": 0.98264,
+      "heat_stroke_f1": 0.98094,
+      "confusion_matrix": [
+        [
+          2254,
+          23,
+          0,
+          0
+        ],
+        [
+          14,
+          1228,
+          11,
+          0
+        ],
+        [
+          0,
+          8,
+          874,
+          10
+        ],
+        [
+          0,
+          0,
+          12,
+          566
+        ]
+      ],
+      "params": {
+        "learning_rate": 0.05,
+        "num_leaves": 15,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "subsample": 0.85,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.85,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2.0
+      },
+      "feature_set": [
+        "body_temp_c",
+        "ambient_temp_c",
+        "temp_rise_rate_c_per_min",
+        "heart_rate_bpm",
+        "hr_baseline_bpm",
+        "hr_delta_bpm",
+        "gps_speed_kmh"
+      ],
+      "median_best_iteration": 203,
+      "best_iterations_per_fold": [
+        185,
+        287,
+        203,
+        333,
+        135
+      ],
+      "gain_importance": {
+        "body_temp_c": 71919.48,
+        "hr_delta_bpm": 8259.62,
+        "temp_rise_rate_c_per_min": 5856.75,
+        "ambient_temp_c": 5796.08,
+        "heart_rate_bpm": 2137.54,
+        "gps_speed_kmh": 2134.57,
+        "hr_baseline_bpm": 101.18
+      }
+    },
+    "lgbm_core_balanced_mid": {
+      "accuracy": 0.9838,
+      "macro_f1": 0.98103,
+      "weighted_f1": 0.98381,
+      "log_loss": 0.04896,
+      "brier_score": 0.02553,
+      "macro_pr_auc": 0.99761,
+      "per_class_pr_auc": {
+        "Normal": 0.99958,
+        "Caution": 0.99698,
+        "Heat_Exhaustion": 0.99614,
+        "Heat_Stroke": 0.99774
+      },
+      "heat_stroke_recall": 0.97751,
+      "heat_stroke_precision": 0.9809,
+      "heat_stroke_f1": 0.9792,
+      "confusion_matrix": [
+        [
+          2253,
+          24,
+          0,
+          0
+        ],
+        [
+          14,
+          1230,
+          9,
+          0
+        ],
+        [
+          0,
+          10,
+          871,
+          11
+        ],
+        [
+          0,
+          0,
+          13,
+          565
+        ]
+      ],
+      "params": {
+        "learning_rate": 0.04,
+        "num_leaves": 31,
+        "max_depth": 7,
+        "min_child_samples": 20,
+        "subsample": 0.85,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.85,
+        "reg_alpha": 0.2,
+        "reg_lambda": 1.0
+      },
+      "feature_set": [
+        "body_temp_c",
+        "ambient_temp_c",
+        "temp_rise_rate_c_per_min",
+        "heart_rate_bpm",
+        "hr_baseline_bpm",
+        "hr_delta_bpm",
+        "gps_speed_kmh"
+      ],
+      "median_best_iteration": 156,
+      "best_iterations_per_fold": [
+        156,
+        238,
+        151,
+        236,
+        155
+      ],
+      "gain_importance": {
+        "body_temp_c": 89223.57,
+        "hr_delta_bpm": 10631.55,
+        "ambient_temp_c": 7588.53,
+        "temp_rise_rate_c_per_min": 7055.1,
+        "gps_speed_kmh": 2978.97,
+        "heart_rate_bpm": 2794.81,
+        "hr_baseline_bpm": 139.63
+      }
+    },
+    "lgbm_core_strong_reg": {
+      "accuracy": 0.9848,
+      "macro_f1": 0.9824,
+      "weighted_f1": 0.98481,
+      "log_loss": 0.04617,
+      "brier_score": 0.02464,
+      "macro_pr_auc": 0.998,
+      "per_class_pr_auc": {
+        "Normal": 0.9996,
+        "Caution": 0.99715,
+        "Heat_Exhaustion": 0.99699,
+        "Heat_Stroke": 0.99828
+      },
+      "heat_stroke_recall": 0.97924,
+      "heat_stroke_precision": 0.98435,
+      "heat_stroke_f1": 0.98179,
+      "confusion_matrix": [
+        [
+          2256,
+          21,
+          0,
+          0
+        ],
+        [
+          15,
+          1227,
+          11,
+          0
+        ],
+        [
+          0,
+          8,
+          875,
+          9
+        ],
+        [
+          0,
+          0,
+          12,
+          566
+        ]
+      ],
+      "params": {
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "max_depth": 4,
+        "min_child_samples": 45,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.8,
+        "reg_alpha": 1.0,
+        "reg_lambda": 5.0
+      },
+      "feature_set": [
+        "body_temp_c",
+        "ambient_temp_c",
+        "temp_rise_rate_c_per_min",
+        "heart_rate_bpm",
+        "hr_baseline_bpm",
+        "hr_delta_bpm",
+        "gps_speed_kmh"
+      ],
+      "median_best_iteration": 650,
+      "best_iterations_per_fold": [
+        705,
+        678,
+        643,
+        650,
+        355
+      ],
+      "gain_importance": {
+        "body_temp_c": 112019.14,
+        "hr_delta_bpm": 12865.68,
+        "temp_rise_rate_c_per_min": 8736.05,
+        "ambient_temp_c": 8707.01,
+        "heart_rate_bpm": 3002.71,
+        "gps_speed_kmh": 2987.35,
+        "hr_baseline_bpm": 164.72
+      }
+    },
+    "lgbm_full_reg_shallow": {
+      "accuracy": 0.985,
+      "macro_f1": 0.98212,
+      "weighted_f1": 0.98501,
+      "log_loss": 0.04568,
+      "brier_score": 0.02406,
+      "macro_pr_auc": 0.998,
+      "per_class_pr_auc": {
+        "Normal": 0.99963,
+        "Caution": 0.99737,
+        "Heat_Exhaustion": 0.99678,
+        "Heat_Stroke": 0.99821
+      },
+      "heat_stroke_recall": 0.97751,
+      "heat_stroke_precision": 0.9809,
+      "heat_stroke_f1": 0.9792,
+      "confusion_matrix": [
+        [
+          2257,
+          20,
+          0,
+          0
+        ],
+        [
+          14,
+          1230,
+          9,
+          0
+        ],
+        [
+          0,
+          8,
+          873,
+          11
+        ],
+        [
+          0,
+          0,
+          13,
+          565
+        ]
+      ],
+      "params": {
+        "learning_rate": 0.05,
+        "num_leaves": 15,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "subsample": 0.85,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.85,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2.0
+      },
+      "feature_set": [
+        "body_temp_c",
+        "ambient_temp_c",
+        "temp_rise_rate_c_per_min",
+        "heart_rate_bpm",
+        "hr_baseline_bpm",
+        "hr_delta_bpm",
+        "gps_speed_kmh",
+        "activity_Outdoor_Work",
+        "activity_Resting",
+        "activity_Running",
+        "activity_Walking"
+      ],
+      "median_best_iteration": 223,
+      "best_iterations_per_fold": [
+        223,
+        288,
+        188,
+        308,
+        156
+      ],
+      "gain_importance": {
+        "body_temp_c": 70693.07,
+        "hr_delta_bpm": 8651.96,
+        "ambient_temp_c": 5981.35,
+        "temp_rise_rate_c_per_min": 5633.8,
+        "heart_rate_bpm": 2815.11,
+        "gps_speed_kmh": 2208.42,
+        "hr_baseline_bpm": 91.43,
+        "activity_Outdoor_Work": 55.17,
+        "activity_Running": 48.01,
+        "activity_Resting": 46.91,
+        "activity_Walking": 16.39
+      }
+    },
+    "lgbm_full_balanced_mid": {
+      "accuracy": 0.9844,
+      "macro_f1": 0.9816,
+      "weighted_f1": 0.98441,
+      "log_loss": 0.04608,
+      "brier_score": 0.02427,
+      "macro_pr_auc": 0.99794,
+      "per_class_pr_auc": {
+        "Normal": 0.99963,
+        "Caution": 0.9974,
+        "Heat_Exhaustion": 0.99668,
+        "Heat_Stroke": 0.99806
+      },
+      "heat_stroke_recall": 0.97924,
+      "heat_stroke_precision": 0.98094,
+      "heat_stroke_f1": 0.98009,
+      "confusion_matrix": [
+        [
+          2256,
+          21,
+          0,
+          0
+        ],
+        [
+          14,
+          1229,
+          10,
+          0
+        ],
+        [
+          0,
+          10,
+          871,
+          11
+        ],
+        [
+          0,
+          0,
+          12,
+          566
+        ]
+      ],
+      "params": {
+        "learning_rate": 0.04,
+        "num_leaves": 31,
+        "max_depth": 7,
+        "min_child_samples": 20,
+        "subsample": 0.85,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.85,
+        "reg_alpha": 0.2,
+        "reg_lambda": 1.0
+      },
+      "feature_set": [
+        "body_temp_c",
+        "ambient_temp_c",
+        "temp_rise_rate_c_per_min",
+        "heart_rate_bpm",
+        "hr_baseline_bpm",
+        "hr_delta_bpm",
+        "gps_speed_kmh",
+        "activity_Outdoor_Work",
+        "activity_Resting",
+        "activity_Running",
+        "activity_Walking"
+      ],
+      "median_best_iteration": 188,
+      "best_iterations_per_fold": [
+        155,
+        278,
+        188,
+        280,
+        156
+      ],
+      "gain_importance": {
+        "body_temp_c": 87531.27,
+        "hr_delta_bpm": 10923.81,
+        "ambient_temp_c": 7895.32,
+        "temp_rise_rate_c_per_min": 7063.41,
+        "heart_rate_bpm": 3684.14,
+        "gps_speed_kmh": 2958.82,
+        "hr_baseline_bpm": 140.06,
+        "activity_Running": 101.38,
+        "activity_Resting": 85.97,
+        "activity_Outdoor_Work": 69.78,
+        "activity_Walking": 25.94
+      }
+    },
+    "lgbm_full_strong_reg": {
+      "accuracy": 0.9854,
+      "macro_f1": 0.98286,
+      "weighted_f1": 0.98541,
+      "log_loss": 0.045,
+      "brier_score": 0.02404,
+      "macro_pr_auc": 0.99809,
+      "per_class_pr_auc": {
+        "Normal": 0.99966,
+        "Caution": 0.99742,
+        "Heat_Exhaustion": 0.997,
+        "Heat_Stroke": 0.99828
+      },
+      "heat_stroke_recall": 0.97751,
+      "heat_stroke_precision": 0.98604,
+      "heat_stroke_f1": 0.98175,
+      "confusion_matrix": [
+        [
+          2258,
+          19,
+          0,
+          0
+        ],
+        [
+          14,
+          1229,
+          10,
+          0
+        ],
+        [
+          0,
+          9,
+          875,
+          8
+        ],
+        [
+          0,
+          0,
+          13,
+          565
+        ]
+      ],
+      "params": {
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "max_depth": 4,
+        "min_child_samples": 45,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.8,
+        "reg_alpha": 1.0,
+        "reg_lambda": 5.0
+      },
+      "feature_set": [
+        "body_temp_c",
+        "ambient_temp_c",
+        "temp_rise_rate_c_per_min",
+        "heart_rate_bpm",
+        "hr_baseline_bpm",
+        "hr_delta_bpm",
+        "gps_speed_kmh",
+        "activity_Outdoor_Work",
+        "activity_Resting",
+        "activity_Running",
+        "activity_Walking"
+      ],
+      "median_best_iteration": 753,
+      "best_iterations_per_fold": [
+        791,
+        700,
+        857,
+        753,
+        355
+      ],
+      "gain_importance": {
+        "body_temp_c": 109587.3,
+        "hr_delta_bpm": 12787.12,
+        "ambient_temp_c": 9362.9,
+        "temp_rise_rate_c_per_min": 9027.47,
+        "heart_rate_bpm": 4284.05,
+        "gps_speed_kmh": 3070.36,
+        "hr_baseline_bpm": 160.83,
+        "activity_Outdoor_Work": 82.06,
+        "activity_Resting": 62.47,
+        "activity_Running": 38.82,
+        "activity_Walking": 25.95
+      }
+    },
+    "lgbm_best_calibrated": {
+      "accuracy": 0.9854,
+      "macro_f1": 0.98286,
+      "weighted_f1": 0.98541,
+      "log_loss": 0.04508,
+      "brier_score": 0.02406,
+      "macro_pr_auc": 0.99808,
+      "per_class_pr_auc": {
+        "Normal": 0.99965,
+        "Caution": 0.99741,
+        "Heat_Exhaustion": 0.997,
+        "Heat_Stroke": 0.99825
+      },
+      "heat_stroke_recall": 0.97751,
+      "heat_stroke_precision": 0.98604,
+      "heat_stroke_f1": 0.98175,
+      "confusion_matrix": [
+        [
+          2258,
+          19,
+          0,
+          0
+        ],
+        [
+          14,
+          1229,
+          10,
+          0
+        ],
+        [
+          0,
+          9,
+          875,
+          8
+        ],
+        [
+          0,
+          0,
+          13,
+          565
+        ]
+      ],
+      "temperature_nested_mean": 0.9995,
+      "temperature_global_deploy": 0.9998,
+      "fold_temperatures": [
+        0.9788,
+        1.0106,
+        0.9975,
+        1.0184,
+        0.9924
+      ]
+    }
+  }
+}

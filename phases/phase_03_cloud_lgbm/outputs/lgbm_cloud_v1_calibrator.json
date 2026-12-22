@@ -1,0 +1,26 @@
+{
+  "method": "temperature_scaling_softmax",
+  "formula": "softmax(raw_logits / temperature)",
+  "temperature": 0.999839,
+  "fold_temperatures": [
+    0.9788,
+    1.0106,
+    0.9975,
+    1.0184,
+    0.9924
+  ],
+  "model_config": "lgbm_full_strong_reg",
+  "features": [
+    "body_temp_c",
+    "ambient_temp_c",
+    "temp_rise_rate_c_per_min",
+    "heart_rate_bpm",
+    "hr_baseline_bpm",
+    "hr_delta_bpm",
+    "gps_speed_kmh",
+    "activity_Outdoor_Work",
+    "activity_Resting",
+    "activity_Running",
+    "activity_Walking"
+  ]
+}

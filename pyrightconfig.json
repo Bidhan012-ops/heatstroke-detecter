@@ -1,0 +1,7 @@
+{
+  "extraPaths": [
+    "phases/phase_05_personal_calibration",
+    "phases/phase_06_integrated_pipeline/vendor_p2",
+    "phases/phase_06b_backend"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "user_id": "DEMO_01",
+  "state": "ACTIVE_MONITORING",
+  "hr_baseline_bpm": 61.696,
+  "body_temp_baseline_c": 36.696,
+  "hr_rest_std": 1.81,
+  "body_temp_rest_std": 0.038,
+  "valid_rest_sec_collected": 1200.0,
+  "calibrated_at_utc": "2026-12-22T16:52:07.384643+00:00",
+  "ema_updates": [
+    {
+      "ts_sec": 10000.0,
+      "old_baseline_bpm": 61.89,
+      "clean_session_median_bpm": 58.014,
+      "new_baseline_bpm": 61.696,
+      "alpha": 0.05,
+      "n_clean_samples": 90
+    }
+  ],
+  "last_alert_ts_sec": 2090.0
+}

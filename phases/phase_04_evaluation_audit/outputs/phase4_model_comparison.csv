@@ -1,0 +1,8 @@
+phase,model,n_features,accuracy,macro_f1,weighted_f1,log_loss,brier_score,macro_pr_auc,heat_stroke_recall,heat_stroke_precision
+phase_03_cloud_lgbm,lgbm_full_strong_reg,11,0.9854,0.98286,0.98541,0.045,0.02404,0.99809,0.97751,0.98604
+phase_03_cloud_lgbm,lgbm_best_calibrated,11,0.9854,0.98286,0.98541,0.04508,0.02406,0.99808,0.97751,0.98604
+phase_03_cloud_lgbm,lgbm_core_strong_reg,7,0.9848,0.9824,0.98481,0.04617,0.02464,0.998,0.97924,0.98435
+phase_02_baseline,logreg_full,11,0.9792,0.97782,0.97923,0.0685,0.03345,0.99738,0.98097,0.98097
+phase_02_baseline,logreg_core,7,0.9796,0.97882,0.97964,0.07152,0.03487,0.99713,0.98443,0.98273
+phase_02_baseline,rf_core,7,0.983,0.98052,0.98301,0.07763,0.03517,0.99752,0.97924,0.98094
+phase_02_baseline,rf_full,11,0.9824,0.9794,0.98241,0.08034,0.03533,0.99769,0.97924,0.97755

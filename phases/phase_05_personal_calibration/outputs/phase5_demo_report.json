@@ -1,0 +1,62 @@
+{
+  "phase": "phase_05_personal_calibration",
+  "checks": {
+    "1_hard_safety_override_during_calibration": {
+      "passed": true,
+      "result": {
+        "state": "CALIBRATING",
+        "action": "SAFETY_OVERRIDE_SOS",
+        "pred_class": 3,
+        "risk_label": "Heat_Stroke",
+        "expected_risk_score": 3.0,
+        "reason": "hard_threshold_exceeded (body_temp=40.20C, hr=168.0)"
+      }
+    },
+    "2_20min_baseline_lock_with_pauses_and_outlier_rejection": {
+      "passed": true,
+      "true_rest_hr": 62.0,
+      "locked_event": {
+        "locked_at_min": 26.33,
+        "state": "ACTIVE_MONITORING",
+        "action": "BASELINE_LOCKED",
+        "progress_pct": 100.0,
+        "hr_baseline_bpm": 61.89,
+        "body_temp_baseline_c": 36.696,
+        "n_clean_samples": 120
+      },
+      "paused_walk_samples": 18,
+      "rejected_ppg_spike_samples": 3
+    },
+    "3_live_personalized_lgbm_risk_escalation": {
+      "passed": true,
+      "min_risk_score": 0.0,
+      "max_risk_score": 3.0
+    },
+    "4_gated_daily_ema_blocks_heat_and_accepts_cool_rest": {
+      "passed": true,
+      "baseline_before_ema": 61.89,
+      "hot_42c_attempt": {
+        "updated": false,
+        "reason": "insufficient_clean_cool_rest (0/60)",
+        "reject_reasons": {
+          "hot_ambient": 90
+        }
+      },
+      "cool_25c_attempt": {
+        "updated": true,
+        "ts_sec": 10000.0,
+        "old_baseline_bpm": 61.89,
+        "clean_session_median_bpm": 58.014,
+        "new_baseline_bpm": 61.696,
+        "alpha": 0.05,
+        "n_clean_samples": 90
+      }
+    },
+    "5_verified_feedback_logging_blocks_self_poisoning": {
+      "passed": true,
+      "verified_eligible_count": 2,
+      "unverified_auto_pred_blocked": true
+    }
+  },
+  "all_passed": true
+}
